@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>NeurIPS 2026 Atlanta · 周四 12/10 个人逛展指南</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --brand: #2563eb;
+    --brand-soft: #eff6ff;
+    --star: #f59e0b;
+    --star-bg: #fffbeb;
+    --ok: #10b981;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 6px 18px rgba(15,23,42,.04);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --card: #111a2e;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #1e293b;
+      --brand: #60a5fa;
+      --brand-soft: #172554;
+      --star: #fbbf24;
+      --star-bg: #29200b;
+      --shadow: 0 2px 10px rgba(0,0,0,.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+    padding-bottom: 84px;
+  }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0e7490 100%);
+    color: #fff; padding: 24px 18px 20px;
+  }
+  .hero-inner { max-width: 960px; margin: 0 auto; }
+  .hero-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22);
+    border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600;
+  }
+  h1 { margin: 10px 0 6px; font-size: clamp(22px, 4.5vw, 30px); letter-spacing: -.01em; line-height: 1.25; }
+  .hero-sub { margin: 0 0 14px; font-size: 14px; color: rgba(255,255,255,.86); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+    border-radius: 10px; font-size: 13px; font-weight: 600; border: none; cursor: pointer;
+    text-decoration: none !important; transition: transform .08s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: #fff; color: #0f172a; }
+  .btn-ghost { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.24); }
+
+  .sticky-bar {
+    position: sticky; top: 0; z-index: 30;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line); padding: 10px 14px;
+  }
+  .sticky-inner { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+  .nav-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    background: var(--card); color: var(--muted); border: 1px solid var(--line); cursor: pointer;
+  }
+  .tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .search-wrap { flex: 1 1 200px; position: relative; }
+  .search-wrap input {
+    width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); font-size: 14px; outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--brand); }
+  .chip-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; width: 100%; }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer;
+  }
+  .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip.star-chip.on { background: var(--star); color: #111; border-color: var(--star); }
+
+  .wrap { max-width: 960px; margin: 16px auto; padding: 0 14px; }
+  .notice {
+    background: var(--star-bg); border: 1px solid color-mix(in srgb, var(--star) 45%, transparent);
+    border-radius: var(--radius); padding: 12px 14px; font-size: 13px; margin-bottom: 16px;
+  }
+  .section-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 8px; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line);
+  }
+  .section-head h2 { margin: 0; font-size: 18px; }
+  .section-meta { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+  .timeline { display: grid; gap: 8px; margin-bottom: 16px; }
+  .tl-row {
+    display: grid; grid-template-columns: 112px 1fr; gap: 10px; align-items: start;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+    box-shadow: var(--shadow);
+  }
+  .tl-row.now { border-color: var(--brand); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 25%, transparent); }
+  .tl-time { font-weight: 700; font-size: 13px; color: var(--brand); white-space: nowrap; }
+  .tl-loc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .tl-body { font-size: 13.5px; }
+  .tl-body strong { display: block; margin-bottom: 2px; }
+
+  .cards { display: grid; gap: 10px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 13px 14px; box-shadow: var(--shadow); transition: opacity .15s;
+  }
+  .card.starred { border-left: 4px solid var(--star); }
+  .card.visited { opacity: .58; }
+  .card-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .booth {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: 13px;
+    padding: 2px 8px; border-radius: 7px; background: var(--ink); color: var(--bg);
+  }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+    text-transform: uppercase; letter-spacing: .02em;
+  }
+  .b-SPOTLIGHT { background: #fef3c7; color: #92400e; }
+  .b-ORAL { background: #dbeafe; color: #1e40af; }
+  .b-EVAL { background: #e0e7ff; color: #3730a3; }
+  .b-POSTER { background: var(--line); color: var(--muted); }
+  .axis-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .star-tag { font-size: 11px; font-weight: 700; color: #b45309; background: #fef3c7; padding: 2px 7px; border-radius: 6px; }
+  .check-btn {
+    margin-left: auto; background: transparent; border: 1px solid var(--line); color: var(--muted);
+    border-radius: 8px; padding: 3px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .check-btn.done { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+  .ptitle { font-size: 15px; font-weight: 700; margin: 0 0 4px; line-height: 1.35; }
+  .pmeta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .pnote { font-size: 13.5px; margin: 0 0 8px; }
+  .plinks { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.5px; font-weight: 600; }
+
+  .stat-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: var(--card); border-top: 1px solid var(--line); padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; font-size: 13px;
+    box-shadow: 0 -4px 16px rgba(15,23,42,.08);
+  }
+  .empty { text-align: center; color: var(--muted); padding: 24px 10px; font-size: 14px; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 520px) {
+    .tl-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <span class="pill">📍 GWCC Building C · Atlanta (EST / UTC-5)</span>
+      <span class="pill" id="liveClock">🕒 2026-12-10 周四</span>
+    </div>
+    <h1>NeurIPS 2026 Atlanta · 周四 12/10 现场攻略</h1>
+    <p class="hero-sub">已按官方实时议程（全量 620 篇 Poster + 8 篇 Oral + 展厅 + Social）筛选并按 Hall C1 摊位号顺序排好，走路不折返。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="./neurips-2026-atlanta-dec10-guide.pdf" target="_blank">📄 下载离线 PDF 版</a>
+      <button class="btn btn-ghost" id="toggleSortBtn">↕ 当前：按摊位号顺路逛</button>
+      <button class="btn btn-ghost" id="resetChecksBtn">↺ 清空打卡</button>
+    </div>
+  </div>
+</header>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="nav-tabs" id="navTabs">
+      <button class="tab active" data-sec="all">全部视图</button>
+      <button class="tab" data-sec="plan">动线总览</button>
+      <button class="tab" data-sec="s3">上午 S3 (10–13)</button>
+      <button class="tab" data-sec="expo">午间展厅+C210</button>
+      <button class="tab" data-sec="orals">下午 Oral (15:30)</button>
+      <button class="tab" data-sec="s4">傍晚 S4 (16:30–19:30)</button>
+      <button class="tab" data-sec="socials">晚上社交 (19:00+)</button>
+    </div>
+    <div class="controls">
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="搜索摊位号 (#A300)、标题、机构 (Bristol / OpenAI / Anthropic) 或关键词...">
+      </div>
+    </div>
+    <div class="chip-row" id="filterChips">
+      <button class="chip star-chip" data-star="1">⭐ 只看必冲</button>
+      <button class="chip" data-axis="phys">🔥 物理/核聚变/传染病</button>
+      <button class="chip" data-axis="tok">🔤 分词/跨语言/白盒/SLM</button>
+      <button class="chip" data-axis="safe">🛡️ AI 安全/评测/红队</button>
+      <button class="chip" data-axis="agent">🤖 Agent/编码/网关</button>
+      <button class="chip" data-axis="lean">📐 Lean 4/形式化</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="notice">
+    <strong>避坑提示：</strong>官方站默认显示悉尼时间（AEDT，比亚特兰大快 16 小时），<strong>今天周四（12/10 EST）没有 Tutorial</strong>，Ayanna Howard 报告和 3 场 Tutorial 都是昨天周三的。<strong>睡到中午刚好不亏</strong>：12:00 赶到 Hall C1 捡漏 Session 3 最后 1 小时，13:00 逛展厅 + 踩点周六演讲教室 <strong>Room C210</strong>，16:30 满血刷今天最猛的 Session 4！
+  </div>
+
+  <section data-section="plan">
+    <div class="section-head">
+      <h2>一、全天动线总览（亚特兰大当地时间 EST）</h2>
+      <span class="section-meta">GWCC Hall C1 / C2 / C3 / 二楼 C205–C210</span>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="tl-row" data-start="900" data-end="1000">
+        <div><div class="tl-time">09:00–10:00</div><div class="tl-loc">Hall C3</div></div>
+        <div class="tl-body"><strong>Invited Talk · Stefanie Jegelka（TU Munich / 原 MIT）</strong>《Thinking About Neural Algorithms》——算法思维与神经网络表征；睡过头可直接看回放。</div>
+      </div>
+      <div class="tl-row" data-start="1000" data-end="1300">
+        <div><div class="tl-time">10:00–13:00</div><div class="tl-loc">Hall C1</div></div>
+        <div class="tl-body"><strong>Atlanta Poster Session 3（310 篇 · 精选 27 篇）</strong>哪怕 12:00 才到，也有 1 小时直奔带 ⭐ 的 7 个最硬核摊位（#A203 → #A926 → #A1018/19 → #A1117 → #A1218 → #A1221）。</div>
+      </div>
+      <div class="tl-row" data-start="1300" data-end="1530">
+        <div><div class="tl-time">13:00–15:30</div><div class="tl-loc">Hall C2 &amp; C210</div></div>
+        <div class="tl-body"><strong>午饭 + Exhibit Hall C2 逛展 + 踩点 Room C210</strong>展厅 09:00–18:00 开放；重点聊 Gray Swan、Daytona、PhAI Labs、Google #316、NVIDIA #405、Fireworks/Baseten。顺路上二楼看一眼周六 11:40 演讲的 <strong>Room C210</strong>。</div>
+      </div>
+      <div class="tl-row" data-start="1530" data-end="1630">
+        <div><div class="tl-time">15:30–16:30</div><div class="tl-loc">C111–112 / C3</div></div>
+        <div class="tl-body"><strong>平行 Orals 2B / 2A（8 篇 · 推荐前 3 篇）</strong>15:30–16:00 先在 C111–112 听 DD-CAM + SALART-VQA，16:00 转 Hall C3 听 Eric Price 扩散采样理论下界。</div>
+      </div>
+      <div class="tl-row" data-start="1630" data-end="1930">
+        <div><div class="tl-time">16:30–19:30</div><div class="tl-loc">Hall C1</div></div>
+        <div class="tl-body"><strong>Atlanta Poster Session 4（310 篇 · 精选 27 篇，今天重头戏！）</strong>必冲 <strong>#A300 布大校友 + MSR 物理 Spotlight</strong> &amp; <strong>#A820 LLNL 核聚变论文</strong>，以及 #A1309 终端 Agent、#A1115 形式化代码库 Agent、#A1224/#A1319 白盒机理、#A1217 思考 Token 安全。</div>
+      </div>
+      <div class="tl-row" data-start="1900" data-end="2130">
+        <div><div class="tl-time">19:00–21:00+</div><div class="tl-loc">C205 / 场外</div></div>
+        <div class="tl-body"><strong>官方 AI Safety Social（Room C205，零通勤首选）</strong>19:00 从 Hall C1 上二楼直达；之后可按 Luma 审批情况转场 Fireworks / Keenable / RSI 场外酒会。</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-section="s3">
+    <div class="section-head">
+      <h2>二、上午 Poster Session 3（10:00–13:00 · Hall C1）</h2>
+      <span class="section-meta" id="s3Count"></span>
+    </div>
+    <div class="cards" id="s3List"></div>
+  </section>
+
+  <section data-section="expo">
+    <div class="section-head">
+      <h2>三、午间 Exhibit Hall C2（09:00–18:00）&amp; Room C210 踩点</h2>
+      <span class="section-meta">13:00–15:30 最宽裕</span>
+    </div>
+    <div class="cards" id="expoList"></div>
+  </section>
+
+  <section data-section="orals">
+    <div class="section-head">
+      <h2>四、下午 Oral 2A / 2B（15:30–16:30）</h2>
+      <span class="section-meta">Hall C3 &amp; Rooms C111–112</span>
+    </div>
+    <div class="cards" id="oralList"></div>
+  </section>
+
+  <section data-section="s4">
+    <div class="section-head">
+      <h2>五、傍晚 Poster Session 4（16:30–19:30 · Hall C1）🔥 今日最高含金量</h2>
+      <span class="section-meta" id="s4Count"></span>
+    </div>
+    <div class="cards" id="s4List"></div>
+  </section>
+
+  <section data-section="socials">
+    <div class="section-head">
+      <h2>六、晚上官方 Social &amp; 场外酒会（19:00+）</h2>
+      <span class="section-meta">二楼 C205 / C206 &amp; Downtown Atlanta</span>
+    </div>
+    <div class="cards" id="socialList"></div>
+  </section>
+</main>
+
+<div class="stat-bar">
+  <span id="progressText">已打卡 0 项</span>
+  <span>周五预告：15:15 Orals 3A/3B · 周六 11:40 Room C210</span>
+</div>
+
+<script>
+const DATA = {"s3": [{"id": 148692, "pos": "#A203", "pos_num": 203, "title": "Dynamic Tokenization via Reinforcement Patching: End-to-end Training and Zero-shot Transfer", "badge": "SPOTLIGHT", "axis": "tok", "star": true, "note": "动态分词/分块 Spotlight：端到端强化学习动态切分与零样本迁移，直接对标字节 vs 子词表征研究。", "authors": "Yulun Wu, Sravan Kumar Ankireddy, Samuel Sharpe, Nikita Seleznev et al.", "insts": "Capital One · CapitalOne · Columbia University", "vurl": "https://neurips.cc/virtual/2026/poster/148692", "purl": "https://openreview.net/forum?id=vlSaF75Gmd", "session": "Atlanta Poster Session 3"}, {"id": 155554, "pos": "#A514", "pos_num": 514, "title": "Justitia: Fair and Efficient Scheduling of Task-parallel LLM Agents with Selective Pampering", "badge": "POSTER", "axis": "agent", "star": false, "note": "Justitia：任务并行 LLM Agent 的公平高效调度（CMU / SJTU）。", "authors": "Mingyan Yang, Guanjie Wang, Manqi Luo, Yifei Liu et al.", "insts": "Shanghai Jiao Tong University · CMU, Carnegie Mellon University · Shanghai Jiaotong University", "vurl": "https://neurips.cc/virtual/2026/poster/155554", "purl": "https://openreview.net/forum?id=4goa2ZsfNl", "session": "Atlanta Poster Session 3"}, {"id": 151073, "pos": "#A704", "pos_num": 704, "title": "Synthesis Through Simulation: Generating Coherent Enterprise Data via Scalable Agent-System Interaction", "badge": "POSTER", "axis": "agent", "star": false, "note": "通过可扩展 Agent-系统交互生成一致的企业级仿真数据（SAP / NTU）。", "authors": "Yipeng Li, Ashutosh Hathidara, Jane Lo, Harshavardhan Abichandani et al.", "insts": "SAP · SAP SE · Nanyang Technological University", "vurl": "https://neurips.cc/virtual/2026/poster/151073", "purl": "https://openreview.net/forum?id=d9jIdRauHh", "session": "Atlanta Poster Session 3"}, {"id": 150759, "pos": "#A705", "pos_num": 705, "title": "LAMaS: A Modular Platform for Learning Low-Latency Multi-Agent Orchestration", "badge": "POSTER", "axis": "agent", "star": false, "note": "LAMaS：低延迟多 Agent 编排学习模块化平台（UCF），贴合企业级多 Agent 编排系统。", "authors": "Xi Shi, Mengxin Zheng, Qian Lou", "insts": "University of Central Florida", "vurl": "https://neurips.cc/virtual/2026/poster/150759", "purl": "https://openreview.net/forum?id=fbWOBQEle5", "session": "Atlanta Poster Session 3"}, {"id": 155698, "pos": "#A708", "pos_num": 708, "title": "Firefly: Illuminating Large-Scale Verified Tool-Call Data Generation from Real APIs", "badge": "POSTER", "axis": "agent", "star": false, "note": "Firefly：基于真实 API 大规模生成可验证工具调用数据（Amazon / CMU / Microsoft）。", "authors": "Yuxuan Lu, Ziyi Wang, Minta Lu, Yisi Sang et al.", "insts": "Northeastern University · Stanford University · Amazon", "vurl": "https://neurips.cc/virtual/2026/poster/155698", "purl": "https://openreview.net/forum?id=3cQkNNBh1Q", "session": "Atlanta Poster Session 3"}, {"id": 152950, "pos": "#A715", "pos_num": 715, "title": "Understanding Reasoning from Pretraining to Post-Training", "badge": "POSTER", "axis": "tok", "star": false, "note": "从预训练到后训练的推理能力演化机制（Anthropic / DeepMind / NYU）。", "authors": "Jingyan Shen, Ang Li, Salman Rahman, Yifan Sun et al.", "insts": "New York University · Google DeepMind · University of Illinois at Urbana-Champaign", "vurl": "https://neurips.cc/virtual/2026/poster/152950", "purl": "https://openreview.net/forum?id=PALFTMGRb5", "session": "Atlanta Poster Session 3"}, {"id": 139727, "pos": "#A926", "pos_num": 926, "title": "SPATIALEPIBENCH: Benchmarking Spatial Information and Epidemic Priors in Forecasting", "badge": "EVAL TRACK", "axis": "phys", "star": true, "note": "空间信息与传染病先验预测基准（CMU），AI×传染病建模方向的核心评测参考。", "authors": "Ruiqi Lyu, Alistair Turcan, Bryan Wilder", "insts": "CMU, Carnegie Mellon University · School of Computer Science, Carnegie Mellon University · Carnegie Mellon University", "vurl": "https://neurips.cc/virtual/2026/poster/139727", "purl": "https://openreview.net/forum?id=857OhlxF9J", "session": "Atlanta Poster Session 3"}, {"id": 150823, "pos": "#A1002", "pos_num": 1002, "title": "Axiomatic World Modeling for Physics Reasoning", "badge": "POSTER", "axis": "phys", "star": false, "note": "面向物理推理的公理化世界模型（Northwestern）。", "authors": "Xinye Yang, Zhenyang Liu, Yuxuan Wang, Yuanyuan Lei", "insts": "Northwestern University · Northwestern University, Northwestern University · University of Florida", "vurl": "https://neurips.cc/virtual/2026/poster/150823", "purl": "https://openreview.net/forum?id=f21HhDeBNh", "session": "Atlanta Poster Session 3"}, {"id": 152814, "pos": "#A1003", "pos_num": 1003, "title": "Dynamic Quadtree Tokenization for Autoregressive PDE Forecasting", "badge": "POSTER", "axis": "phys", "star": false, "note": "面向自回归 PDE 预测的动态四叉树 Tokenization（UMich）。", "authors": "Yilin Zhuang, Noah Zambrano, Karthik Duraisamy", "insts": "University of Michigan - Ann Arbor · University of Michigan", "vurl": "https://neurips.cc/virtual/2026/poster/152814", "purl": "https://openreview.net/forum?id=QEBPUFXUHr", "session": "Atlanta Poster Session 3"}, {"id": 155016, "pos": "#A1004", "pos_num": 1004, "title": "Linear Generator Networks for Nonlinear Partial Differential Equations", "badge": "POSTER", "axis": "phys", "star": false, "note": "面向非线性偏微分方程的线性生成元网络（USC）。", "authors": "Shafayeth Jamil, Rehan Kapadia", "insts": "University of Southern California", "vurl": "https://neurips.cc/virtual/2026/poster/155016", "purl": "https://openreview.net/forum?id=9C9CBCbkzx", "session": "Atlanta Poster Session 3"}, {"id": 148761, "pos": "#A1018", "pos_num": 1018, "title": "When the Same Coefficients Reach Different Places: Asymmetric Realizability in Transplanting Tokenizers across Large Language Models", "badge": "POSTER", "axis": "tok", "star": true, "note": "跨 LLM 移植 Tokenizer 的不对称可实现性（CMU/Purdue），与相邻 #A1019 一起逛，分词机理必看。", "authors": "Xiaoze Liu, Weichen Yu, Matt Fredrikson, Xiaoqian Wang et al.", "insts": "Purdue University · Carnegie Mellon University · CMU", "vurl": "https://neurips.cc/virtual/2026/poster/148761", "purl": "https://openreview.net/forum?id=vFNOgvuCOM", "session": "Atlanta Poster Session 3"}, {"id": 149550, "pos": "#A1019", "pos_num": 1019, "title": "Soft Token Alignment for Cross-Lingual Reasoning", "badge": "POSTER", "axis": "tok", "star": true, "note": "跨语言推理的软 Token 对齐（Georgia Tech），紧邻 #A1018，跨语言/多语种输入表征直接参考。", "authors": "Jiayi He, Jungsoo Park, Wei &quot;Coco&quot; Xu, Alan Ritter", "insts": "Georgia Tech · Georgia Institute of Technology", "vurl": "https://neurips.cc/virtual/2026/poster/149550", "purl": "https://openreview.net/forum?id=pJ0iIOHK6H", "session": "Atlanta Poster Session 3"}, {"id": 149536, "pos": "#A1102", "pos_num": 1102, "title": "GAIA: Geometry-Adaptive Operator Learning for Forward and Inverse Problems", "badge": "POSTER", "axis": "phys", "star": false, "note": "GAIA：不规则几何上的正/逆问题自适应算子学习（UMD/UDel），贴合核聚变平衡逆问题。", "authors": "Meenakshi Krishnan, Pranav Pulijala, Ke Chen, Haizhao Yang et al.", "insts": "University of Maryland, College Park · University of Delaware · University of Maryland College Park", "vurl": "https://neurips.cc/virtual/2026/poster/149536", "purl": "https://openreview.net/forum?id=pPxfTs1tZU", "session": "Atlanta Poster Session 3"}, {"id": 148470, "pos": "#A1103", "pos_num": 1103, "title": "Learning to Trigger:  Reinforcement Learning at the Large Hadron Collider", "badge": "POSTER", "axis": "phys", "star": false, "note": "大型强子对撞机（LHC）实时触发强化学习（Fermilab / UChicago），高频物理实时控制参考。", "authors": "Zixin Ding, Shaghayegh Emami, Giovanna Salvi, Cecilia Tosciri et al.", "insts": "University of Chicago · University of Michigan - Ann Arbor · Fermilab", "vurl": "https://neurips.cc/virtual/2026/poster/148470", "purl": "https://openreview.net/forum?id=xahR4qVXvQ", "session": "Atlanta Poster Session 3"}, {"id": 149326, "pos": "#A1117", "pos_num": 1117, "title": "Lean Refactor: Multi-Objective Controllable Proof Optimization via Agentic Strategy Search", "badge": "POSTER", "axis": "lean", "star": true, "note": "Lean 4 多目标证明优化 + Agent 策略搜索（AWS/Meta/UT Austin & XTX Markets），形式化验证必冲。", "authors": "Jialin Lu, Soonho Kong, Rodrigo Stehling, Kaiyu Yang et al.", "insts": "Simon Fraser University · Amazon Web Services · Meta", "vurl": "https://neurips.cc/virtual/2026/poster/149326", "purl": "https://openreview.net/forum?id=qwMCaWPqxQ", "session": "Atlanta Poster Session 3"}, {"id": 154208, "pos": "#A1124", "pos_num": 1124, "title": "Model-Adaptive Tool Necessity Reveals the Knowing-Doing Gap in LLM Tool Use", "badge": "POSTER", "axis": "agent", "star": false, "note": "揭示 LLM 工具调用中的「知行鸿沟」（Google Research / UMD）。", "authors": "Yize Cheng, Chenrui Fan, Mahdi JafariRaviz, Keivan Rezaei et al.", "insts": "University of Maryland, College Park · Google Research · RELAI.ai; University of Maryland", "vurl": "https://neurips.cc/virtual/2026/poster/154208", "purl": "https://openreview.net/forum?id=FOB5jQeZaa", "session": "Atlanta Poster Session 3"}, {"id": 152713, "pos": "#A1127", "pos_num": 1127, "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models", "badge": "POSTER", "axis": "tok", "star": false, "note": "Anthropic 角色向量（Persona Vectors）：监测与控制语言模型性格/行为特征，顺便认识 Anthropic 团队。", "authors": "Runjin Chen, Andy Arditi, Henry Sleight, Owain Evans et al.", "insts": "Anthropic · Northeastern University · MATS Program", "vurl": "https://neurips.cc/virtual/2026/poster/152713", "purl": "https://openreview.net/forum?id=QvUJ3iQrY6", "session": "Atlanta Poster Session 3"}, {"id": 139085, "pos": "#A1214", "pos_num": 1214, "title": "SchemeArena: Factorized Stress Testing of Scheming in LLM Agents", "badge": "EVAL TRACK", "axis": "safe", "star": false, "note": "SchemeArena：LLM Agent 隐蔽策略（Scheming）的因子化压力测试基准（UMich）。", "authors": "Jie Ruan, Inderjeet Nair, Amy Liu, Muhammad Khalifa et al.", "insts": "University of Michigan · Indian Institute of Technology Bombay · University of Michigan - Ann Arbor", "vurl": "https://neurips.cc/virtual/2026/poster/139085", "purl": "https://openreview.net/forum?id=lzFWj8TKIr", "session": "Atlanta Poster Session 3"}, {"id": 154113, "pos": "#A1218", "pos_num": 1218, "title": "Agent MechSuits : Mechanistic Subspace Safety Steering for Multi-Turn CLI Agents", "badge": "POSTER", "axis": "safe", "star": true, "note": "多轮 CLI Agent 的机械子空间安全干预（GaTech/JHU·NVIDIA），把终端 Agent、白盒机理与安全合三为一。", "authors": "Weidi Luo, Qiming Zhang, Jie Cai, Mingyu Jin et al.", "insts": "University of Georgia · University of South Florida · Georgia Institute of Technology", "vurl": "https://neurips.cc/virtual/2026/poster/154113", "purl": "https://openreview.net/forum?id=GAW18QTdGu", "session": "Atlanta Poster Session 3"}, {"id": 155333, "pos": "#A1219", "pos_num": 1219, "title": "Towards Mitigating Deceptive Safety Alignment in Large Reasoning Models", "badge": "POSTER", "axis": "safe", "star": false, "note": "缓解大型推理模型中的欺骗性安全对齐（Deceptive Safety Alignment）。", "authors": "Xiangyu Zhou, Saleh Zare Zade, Rafi Ibn Sultan, Alexander Kotov et al.", "insts": "Wayne State University · Department of Computer Science, Wayne State University", "vurl": "https://neurips.cc/virtual/2026/poster/155333", "purl": "https://openreview.net/forum?id=6PIauqxdE0", "session": "Atlanta Poster Session 3"}, {"id": 155551, "pos": "#A1220", "pos_num": 1220, "title": "Coding with the Enemy: Can Human Developers Detect AI Agent Sabotage?", "badge": "POSTER", "axis": "safe", "star": false, "note": "人类开发者能否识别编码 Agent 的隐蔽破坏（Northeastern），编码 Agent 安全评估。", "authors": "Jingheng Ye, Huiqi Zou, Simon Yu, Weiyan Shi", "insts": "Northeastern University", "vurl": "https://neurips.cc/virtual/2026/poster/155551", "purl": "https://openreview.net/forum?id=4ip9zQaFI7", "session": "Atlanta Poster Session 3"}, {"id": 155561, "pos": "#A1221", "pos_num": 1221, "title": "The Best-Laid SCHEMEs: Coordinated Sabotage and Monitoring in Multi-Agent Systems", "badge": "POSTER", "axis": "safe", "star": true, "note": "多 Agent 协同破坏与监控（OpenAI），高度契合 AI 安全评测与 Agent 监控框架，值得跟作者深聊。", "authors": "Nikolay Radev, Lennart J Haas, Benjamin Arnav, Pablo Bernabeu-Pérez", "insts": "Independent · OpenAI", "vurl": "https://neurips.cc/virtual/2026/poster/155561", "purl": "https://openreview.net/forum?id=4f5ZeIKhaC", "session": "Atlanta Poster Session 3"}, {"id": 150805, "pos": "#A1225", "pos_num": 1225, "title": "Individual Parameters in Weight-Sparse Transformers Appear Interpretable", "badge": "POSTER", "axis": "tok", "star": false, "note": "权重稀疏 Transformer 中单个参数的可解释性（Google DeepMind / Harvard）。", "authors": "Arnau Marin-Llobet, Stefan Heimersheim", "insts": "School of Engineering and Applied Sciences, Harvard University · Google DeepMind", "vurl": "https://neurips.cc/virtual/2026/poster/150805", "purl": "https://openreview.net/forum?id=fGxBOgrNrv", "session": "Atlanta Poster Session 3"}, {"id": 151027, "pos": "#A1226", "pos_num": 1226, "title": "LensCT: Fine-Grained AI-Involved Text Detection via Temporal-Hierarchical Tomograms of LLM Internals", "badge": "POSTER", "axis": "tok", "star": false, "note": "LLM 内部表征的时序-层级断层扫描（Purdue/Rutgers），与逐层探针/Logit-Lens 方法高度同源。", "authors": "Hanxi Guo, Siyuan Cheng, Kaiyuan Zhang, Guangyu Shen et al.", "insts": "Purdue University · Rutgers University", "vurl": "https://neurips.cc/virtual/2026/poster/151027", "purl": "https://openreview.net/forum?id=dWfmHmnjCZ", "session": "Atlanta Poster Session 3"}, {"id": 155649, "pos": "#A1306", "pos_num": 1306, "title": "Beyond Semantic Similarity: Rethinking Retrieval for Agentic Search via Direct Corpus Interaction", "badge": "SPOTLIGHT", "axis": "agent", "star": false, "note": "Agentic Search 检索范式重构 Spotlight：跳过纯语义相似度，直接交互语料（Google DeepMind / Stanford）。", "authors": "Zhuofeng Li, Haoxiang Zhang, Cong Wei, Pan Lu et al.", "insts": "Google DeepMind · University of California, San Diego · University of Waterloo", "vurl": "https://neurips.cc/virtual/2026/poster/155649", "purl": "https://openreview.net/forum?id=42dIxEhArH", "session": "Atlanta Poster Session 3"}, {"id": 154468, "pos": "#A1309", "pos_num": 1309, "title": "On the Efficiency of Structured Pruning in Small Language Model Pretraining", "badge": "POSTER", "axis": "tok", "star": false, "note": "小语言模型（SLM）预训练中的结构化剪枝效率（Apple/GaTech/NVIDIA）。", "authors": "Yixiao Li, Xianzhi Du, AJAY JAISWAL, Tao Lei et al.", "insts": "Georgia Institute of Technology · Apple · Apple Inc", "vurl": "https://neurips.cc/virtual/2026/poster/154468", "purl": "https://openreview.net/forum?id=DMQt7OrYIm", "session": "Atlanta Poster Session 3"}, {"id": 154281, "pos": "#A1311", "pos_num": 1311, "title": "Concurrent Image Understanding and Generation: Self-Correcting Coupled Markov Jump Processes", "badge": "POSTER", "axis": "phys", "star": false, "note": "自校正耦合马尔可夫跳跃过程（Google DeepMind / Imperial / GaTech），随机过程理论味浓。", "authors": "Minh-Quan Le, Armand Comas, Alexandros Lattas, Stylianos Moschoglou et al.", "insts": "Stony Brook University / Google · Google · Imperial College London / Huawei", "vurl": "https://neurips.cc/virtual/2026/poster/154281", "purl": "https://openreview.net/forum?id=EzyXXt9tbh", "session": "Atlanta Poster Session 3"}], "s4": [{"id": 149891, "pos": "#A300", "pos_num": 300, "title": "The Invisible Hand of Physics: When Video Diffusion Models Know More Than They Show", "badge": "SPOTLIGHT", "axis": "phys", "star": true, "note": "【布大校友 Spotlight】视频扩散模型中隐含的物理表征（Parsa Esmati @ Bristol + Katja Hofmann @ MSR），必聊！", "authors": "Parsa Esmati, Somjit Nath, Katja Hofmann, Derek Nowrouzezahrai et al.", "insts": "University of Bristol · Mila/McGill · Microsoft", "vurl": "https://neurips.cc/virtual/2026/poster/149891", "purl": "https://openreview.net/forum?id=mTYG9xSbYv", "session": "Atlanta Poster Session 4"}, {"id": 148492, "pos": "#A309", "pos_num": 309, "title": "Model Cascades with Provable Per-Class Quality", "badge": "POSTER", "axis": "agent", "star": false, "note": "带可证明单类质量保证的模型级联路由（UCI / UT Dallas），直接对应多模型网关路由与成本优化。", "authors": "Ashwin G Colaço, Sharad Mehrotra, Michael J De Lucia, Kevin Hamlen et al.", "insts": "University of California, Irvine · University of Delaware · University of Texas at Dallas", "vurl": "https://neurips.cc/virtual/2026/poster/148492", "purl": "https://openreview.net/forum?id=xObYyMlKf8", "session": "Atlanta Poster Session 4"}, {"id": 150381, "pos": "#A325", "pos_num": 325, "title": "SpecHop: Continuous Speculation for Accelerating Multi-Hop Retrieval Agents", "badge": "POSTER", "axis": "agent", "star": false, "note": "SpecHop：连续推测执行加速多跳检索 Agent（Google Research / UMD）。", "authors": "Mehrdad Saberi, Keivan Rezaei, Soheil Feizi", "insts": "University of Maryland · Google Research · RELAI.ai; University of Maryland", "vurl": "https://neurips.cc/virtual/2026/poster/150381", "purl": "https://openreview.net/forum?id=iS6Bu6eqWc", "session": "Atlanta Poster Session 4"}, {"id": 151853, "pos": "#A413", "pos_num": 413, "title": "Ultra Fast PDE Solving via Physics Guided Few-step Diffusion", "badge": "POSTER", "axis": "phys", "star": false, "note": "物理引导少步扩散实现超快 PDE 求解（PKU / Purdue）。", "authors": "Xiangrui Cindy Kong, Yueqi Wang, Haoyang Zheng, Weijian Luo et al.", "insts": "Purdue University · Peking University", "vurl": "https://neurips.cc/virtual/2026/poster/151853", "purl": "https://openreview.net/forum?id=XQGamZ3x8F", "session": "Atlanta Poster Session 4"}, {"id": 139235, "pos": "#A418", "pos_num": 418, "title": "MEMAUDIT: An Exact Package-Oracle Evaluation Protocol for Budgeted Long-Term LLM Memory Writing", "badge": "EVAL TRACK", "axis": "agent", "star": false, "note": "MEMAUDIT：预算受限的长期 LLM 记忆写入精确评测协议（Purdue），长时 Agent 记忆架构参考。", "authors": "Nishant Bhargava, Rodrigo S Barrento", "insts": "Purdue University", "vurl": "https://neurips.cc/virtual/2026/poster/139235", "purl": "https://openreview.net/forum?id=d7WzgVziwp", "session": "Atlanta Poster Session 4"}, {"id": 150533, "pos": "#A517", "pos_num": 517, "title": "FlashEvolve: Accelerating Agent Self-Evolution with Asynchronous Stage Orchestration", "badge": "POSTER", "axis": "agent", "star": false, "note": "FlashEvolve：异步阶段编排加速 Agent 自我演化（GaTech / UCSD）。", "authors": "Zhengding Hu, Mingge Lu, Zhen Wang, Jixuan Ruan et al.", "insts": "University of California, San Diego · University of Texas at Arlington · UCSD", "vurl": "https://neurips.cc/virtual/2026/poster/150533", "purl": "https://openreview.net/forum?id=hQqV68QK4q", "session": "Atlanta Poster Session 4"}, {"id": 148512, "pos": "#A608", "pos_num": 608, "title": "Persistent-Transient Policy Evaluation for Markov Chains via Minimal Peripheral Quotients", "badge": "POSTER", "axis": "phys", "star": false, "note": "通过最小外围商空间进行马尔可夫链策略评估（Purdue），随机过程理论延展。", "authors": "Yang Xu, Vaneet Aggarwal", "insts": "Purdue University", "vurl": "https://neurips.cc/virtual/2026/poster/148512", "purl": "https://openreview.net/forum?id=xJcl52dxxi", "session": "Atlanta Poster Session 4"}, {"id": 139169, "pos": "#A711", "pos_num": 711, "title": "AgentRobustBench: A Sim-to-Real Benchmark and Domain-Randomized RL Recipe for Tool-Use Agents", "badge": "EVAL TRACK", "axis": "agent", "star": false, "note": "AgentRobustBench：工具调用 Agent 的 Sim-to-Real 鲁棒性基准与 RL 配方（AWS / CMU / Purdue）。", "authors": "Xiaolin Zhou, Aojie Yuan, Zheng Luo, Zipeng Ling et al.", "insts": "Arizona State University · University of Southern California · University of Alberta", "vurl": "https://neurips.cc/virtual/2026/poster/139169", "purl": "https://openreview.net/forum?id=gsyvQACB3x", "session": "Atlanta Poster Session 4"}, {"id": 151127, "pos": "#A714", "pos_num": 714, "title": "Multi-agent Collaboration with State Management", "badge": "POSTER", "axis": "agent", "star": false, "note": "带状态管理的多 Agent 协作框架（Amazon / Emory / PKU / SJTU）。", "authors": "Mengyang Liu, Taozhi Chen, Zhenhua Xu, Xue Jiang et al.", "insts": "Amazon · Emory University · Peking University", "vurl": "https://neurips.cc/virtual/2026/poster/151127", "purl": "https://openreview.net/forum?id=cneNwmDOF3", "session": "Atlanta Poster Session 4"}, {"id": 154824, "pos": "#A718", "pos_num": 718, "title": "Training Agent to Scale Inference-Time Reasoning", "badge": "POSTER", "axis": "agent", "star": false, "note": "训练 Agent 扩展推理时计算（Stanford / UIUC）。", "authors": "Yunzhe Qi, Sirui Chen, Jiaru Zou, Yanjun Zhao et al.", "insts": "University of Illinois at Urbana Champaign · University of Illinois Champaign-Urbana · Stanford University", "vurl": "https://neurips.cc/virtual/2026/poster/154824", "purl": "https://openreview.net/forum?id=AgveNA7n1G", "session": "Atlanta Poster Session 4"}, {"id": 152539, "pos": "#A803", "pos_num": 803, "title": "Surya 2.0: Beyond 3 Million Tokens - A Multimodal Foundation Model for Full Resolution Heliophysics", "badge": "POSTER", "axis": "phys", "star": false, "note": "Surya 2.0：超 300 万 Token 全分辨率太阳物理/等离子体多模态基础模型（NASA / IBM Research），磁流体近亲。", "authors": "Sujit Roy, Johannes Schmude, Ata A Asanjan, Thorsten Kurth et al.", "insts": "IMPACT AI, NASA ODSI · IBM · Pixxel Inc", "vurl": "https://neurips.cc/virtual/2026/poster/152539", "purl": "https://openreview.net/forum?id=SPCgaExqxH", "session": "Atlanta Poster Session 4"}, {"id": 149301, "pos": "#A820", "pos_num": 820, "title": "Physics-Conditioned Video Diffusion with Kinematic Priors for Fusion Capsule Polishing", "badge": "POSTER", "axis": "phys", "star": true, "note": "【正牌核聚变 LLNL】物理条件扩散模型用于核聚变靶丸抛光（LLNL + Texas A&M），周六 FusionEC-26 前提前结识聚变圈！", "authors": "Shashank Galla, Abhishek Hanchate, Monika Biener, Suhas Bhandarkar et al.", "insts": "Texas A&amp;M University · Texas A&amp;M University - College Station · Lawrence Livermore National Labs", "vurl": "https://neurips.cc/virtual/2026/poster/149301", "purl": "https://openreview.net/forum?id=rDsuTZxMP3", "session": "Atlanta Poster Session 4"}, {"id": 155758, "pos": "#A1102", "pos_num": 1102, "title": "From the Sphere to the Hill:\\\\ Closed-Form Anchors for Boundary-Integral Surrogates on Real Terrain", "badge": "POSTER", "axis": "phys", "star": false, "note": "闭式锚点边界积分代理模型（Exponent），边值 PDE 代理建模参考。", "authors": "Stephane Zsoldos, Therice Morris, Varundev Sukhil, Benjamin Wetherfield", "insts": "Exponent Inc.", "vurl": "https://neurips.cc/virtual/2026/poster/155758", "purl": "https://openreview.net/forum?id=398YNNOPQt", "session": "Atlanta Poster Session 4"}, {"id": 155288, "pos": "#A1103", "pos_num": 1103, "title": "Transolver-GMsFEM: A Hybrid Framework for High-Contrast Multiscale PDEs on Irregular Grids", "badge": "POSTER", "axis": "phys", "star": false, "note": "Transolver-GMsFEM：不规则网格高对比度多尺度 PDE 混合求解框架。", "authors": "Alexander Rudikov, Sergei Stepanov, Vladimir Fanaskov, Eric Chung et al.", "insts": "AXXX, Institute of Numerical Mathematics · North-Eastern Federal University · Laboratory of Computational Intelligence", "vurl": "https://neurips.cc/virtual/2026/poster/155288", "purl": "https://openreview.net/forum?id=6fXwM7ttG5", "session": "Atlanta Poster Session 4"}, {"id": 148372, "pos": "#A1113", "pos_num": 1113, "title": "SpecForge: Recursive Self-Improvement for Coding Agents via Behavioral Specifications", "badge": "POSTER", "axis": "agent", "star": false, "note": "SpecForge：基于行为规范的编码 Agent 递归自我改进（NEC Labs / VT）。", "authors": "YUTONG CHENG, Haifeng Chen, Peng Gao, Wei Cheng", "insts": "Virginia Tech · NEC Labs America", "vurl": "https://neurips.cc/virtual/2026/poster/148372", "purl": "https://openreview.net/forum?id=yMLqe1DovZ", "session": "Atlanta Poster Session 4"}, {"id": 138973, "pos": "#A1115", "pos_num": 1115, "title": "Vero: Can AI Agents Build Formally Verified Software Repositories?", "badge": "EVAL TRACK", "axis": "lean", "star": true, "note": "Vero：AI Agent 能否构建经过形式化验证的软件代码库（AWS/CMU/Meta/NVIDIA），编码 Agent + 形式化验证双命中。", "authors": "Zhe Ye, Hantao Lou, Yuechun Sun, Peiyang Song et al.", "insts": "University of California, Berkeley · University of Science and Technology of China · Carnegie Mellon University", "vurl": "https://neurips.cc/virtual/2026/poster/138973", "purl": "https://openreview.net/forum?id=t8dhCODfJz", "session": "Atlanta Poster Session 4"}, {"id": 139838, "pos": "#A1118", "pos_num": 1118, "title": "MT-JailBench: A Modular Benchmark for Understanding Multi-Turn Jailbreak Attacks", "badge": "EVAL TRACK", "axis": "safe", "star": false, "note": "MT-JailBench：多轮越狱攻击的模块化评测基准（UC Berkeley / LBNL）。", "authors": "Xinkai Zhang, Zhipeng Wei, Huanli Gong, Jing Ting Zheng et al.", "insts": "University of California, Berkeley · University of California, Riverside · Lawrence Berkeley National Lab", "vurl": "https://neurips.cc/virtual/2026/poster/139838", "purl": "https://openreview.net/forum?id=1McUwg92V6", "session": "Atlanta Poster Session 4"}, {"id": 156000, "pos": "#A1119", "pos_num": 1119, "title": "Mecha-nudges for Machines", "badge": "SPOTLIGHT", "axis": "tok", "star": false, "note": "【可解释性 Spotlight】Mecha-nudges for Machines（Princeton / Kawin Ethayarajh & UChicago）。", "authors": "Giulio Frey, Kawin Ethayarajh", "insts": "University of Chicago · Princeton University", "vurl": "https://neurips.cc/virtual/2026/poster/156000", "purl": "https://openreview.net/forum?id=1GN874s1AI", "session": "Atlanta Poster Session 4"}, {"id": 150256, "pos": "#A1202", "pos_num": 1202, "title": "TensorCommitments: A Lightweight Verifiable Inference for Large Language Models", "badge": "POSTER", "axis": "safe", "star": false, "note": "TensorCommitments：轻量级可验证 LLM 推理（GaTech / Mila / UT Austin），企业级推理可信验证。", "authors": "Oguzhan Baser, Elahe Sadeghi, Eric Wang, Nico Vergauwen et al.", "insts": "University of Texas at Austin · Theseus AI Labs, Inc. · Theseus AI Labs", "vurl": "https://neurips.cc/virtual/2026/poster/150256", "purl": "https://openreview.net/forum?id=jYSZwwreXP", "session": "Atlanta Poster Session 4"}, {"id": 150945, "pos": "#A1217", "pos_num": 1217, "title": "Do Thinking Tokens Help with Safety?", "badge": "SPOTLIGHT", "axis": "safe", "star": true, "note": "【思考 Token 安全 Spotlight】Do Thinking Tokens Help with Safety?（Princeton / Sanjeev Arora 组），推理链安全必看。", "authors": "Narutatsu Ri, Abhishek Panigrahi, Sanjeev Arora", "insts": "Princeton · Princeton University", "vurl": "https://neurips.cc/virtual/2026/poster/150945", "purl": "https://openreview.net/forum?id=e7zF0NYC0J", "session": "Atlanta Poster Session 4"}, {"id": 153597, "pos": "#A1220", "pos_num": 1220, "title": "Theoretical Limits of Language Model Alignment", "badge": "SPOTLIGHT", "axis": "safe", "star": false, "note": "【对齐理论 Spotlight】语言模型对齐的理论极限（Apple）。", "authors": "Lucas Monteiro Paes, Natalie Mackraz, Barry-John Theobald, Federico Danieli", "insts": "Apple", "vurl": "https://neurips.cc/virtual/2026/poster/153597", "purl": "https://openreview.net/forum?id=KCwm0j2Hii", "session": "Atlanta Poster Session 4"}, {"id": 148815, "pos": "#A1224", "pos_num": 1224, "title": "Knowing Without Saying: How Contextual Evidence Survives but Fails to Surface in Transformers", "badge": "POSTER", "axis": "tok", "star": true, "note": "Knowing Without Saying：上下文证据留在 Transformer 内部却无法在输出层浮现（Dartmouth），直击白盒逐层探针机理！", "authors": "Ruochen Jin, Tianyu Pang, Chenxi Lin, Lei Hsiung et al.", "insts": "Dartmouth College", "vurl": "https://neurips.cc/virtual/2026/poster/148815", "purl": "https://openreview.net/forum?id=uuwn79Sc1z", "session": "Atlanta Poster Session 4"}, {"id": 139011, "pos": "#A1307", "pos_num": 1307, "title": "DEBATE: A Large-Scale Benchmark for Evaluating Opinion Dynamics in Role-Playing LLM Agents", "badge": "EVAL TRACK", "axis": "safe", "star": false, "note": "DEBATE：角色扮演 LLM Agent 观点动力学大规模评测基准（DeepMind / Princeton / Columbia）。", "authors": "Yun-Shiuan Chuang, Ruixuan Tu, Chengtao Dai, You Li et al.", "insts": "PayPal AI · University of Tokyo / SB Intuitions · Columbia University", "vurl": "https://neurips.cc/virtual/2026/poster/139011", "purl": "https://openreview.net/forum?id=qfFstz92T6", "session": "Atlanta Poster Session 4"}, {"id": 156100, "pos": "#A1308", "pos_num": 1308, "title": "Curriculum proof repair with learned counterexamples", "badge": "POSTER", "axis": "lean", "star": false, "note": "基于学习反例的课程式形式化证明修复（UChicago / USTC）。", "authors": "Yuechun Sun, Jun Yang, Kexin Pei", "insts": "University of Science and Technology of China · University of Chicago · The University of Chicago", "vurl": "https://neurips.cc/virtual/2026/poster/156100", "purl": "https://openreview.net/forum?id=0Np4tgb57w", "session": "Atlanta Poster Session 4"}, {"id": 154932, "pos": "#A1309", "pos_num": 1309, "title": "ECHO: Terminal Agents Learn World Models for Free", "badge": "SPOTLIGHT", "axis": "agent", "star": true, "note": "【终端 Agent Spotlight】ECHO：终端 Agent 零额外成本学出世界模型（Microsoft / UW-Madison），命令行 Agent 必看。", "authors": "Vaishnavi Shrivastava, Ahmed Awadallah, Dimitris Papailiopoulos", "insts": "Microsoft · University of Wisconsin-Madison", "vurl": "https://neurips.cc/virtual/2026/poster/154932", "purl": "https://openreview.net/forum?id=9rkAbf5ICO", "session": "Atlanta Poster Session 4"}, {"id": 151167, "pos": "#A1319", "pos_num": 1319, "title": "Farther the Shift, Sparser the Representation: Analyzing OOD Mechanisms in LLMs", "badge": "POSTER", "axis": "tok", "star": true, "note": "偏移越远、表征越稀疏：分析 LLM 内部 OOD 机制（Northwestern / NEC Labs），噪声与分布外输入表征必看。", "authors": "Mingyu Jin, Yutong Yin, Jingcheng Niu, Qingcheng Zeng et al.", "insts": "Rutgers university · Northwestern University, Northwestern University · Technische Universität Darmstadt", "vurl": "https://neurips.cc/virtual/2026/poster/151167", "purl": "https://openreview.net/forum?id=cXF3Nd4vQs", "session": "Atlanta Poster Session 4"}, {"id": 152943, "pos": "#A1327", "pos_num": 1327, "title": "OptiMind: Improving Small Language Models for Optimization Modeling through Formulation Guidance and Multi-Turn Learning", "badge": "POSTER", "axis": "tok", "star": false, "note": "OptiMind：通过建模引导与多轮学习提升小语言模型（SLM）优化建模能力（Microsoft Research）。", "authors": "Xinzhi Zhang, Zeyi Chen, Humishka Zope, Hugo Barbalho et al.", "insts": "Microsoft · Stanford University · Research, Microsoft", "vurl": "https://neurips.cc/virtual/2026/poster/152943", "purl": "https://openreview.net/forum?id=PDqLeHA8wd", "session": "Atlanta Poster Session 4"}], "orals": [{"time": "15:30–15:45", "room": "Rooms C111–112", "track": "Orals 2B", "id": 151521, "star": true, "note": "用软件工程 Delta Debugging 找视觉模型最小充分解释（UT Arlington / NIST），解释方法论很巧。", "title": "DD-CAM: Minimal Sufficient Explanations for Vision Models Using Delta Debugging", "authors": "Krishna Khadka, Yu Lei, Raghu Kacker, D. R Kuhn", "insts": "University of Texas at Arlington · National Institute of Standards and Technology · Virginia Tech", "vurl": "https://neurips.cc/virtual/2026/oral/151521", "purl": "https://openreview.net/forum?id=a30XWAYlaJ"}, {"time": "15:45–16:00", "room": "Rooms C111–112", "track": "Orals 2B", "id": 139140, "star": true, "note": "诊断多模态大模型是否真懂生成图伪影（浙大 / Stanford / UQ），多模态评测设计参考。", "title": "SALART-VQA: Diagnosing Whether VLMs Understand Salient Artifacts in Generated Images", "authors": "Ruotian Zhang, Xiaoxiao Sun, Junzhe Huang, James Burgess et al.", "insts": "Zhejiang University · Stanford University · The University of Queensland", "vurl": "https://neurips.cc/virtual/2026/oral/139140", "purl": "https://openreview.net/forum?id=iVvXeIwD1f"}, {"time": "16:00–16:15", "room": "Hall C3", "track": "Orals 2A", "id": 151582, "star": true, "note": "扩散采样的查询复杂度下界（UT Austin / MSR，Eric Price 团队），数学理论味最浓（S4 摆在 #A412）。", "title": "Query Lower Bounds for Diffusion Sampling", "authors": "Zhiyang Xun, Eric Price", "insts": "University of Texas at Austin · The University of Texas at Austin / Microsoft Research", "vurl": "https://neurips.cc/virtual/2026/oral/151582", "purl": "https://openreview.net/forum?id=ZXOqN26lhR"}, {"time": "15:30–15:45", "room": "Hall C3", "track": "Orals 2A", "id": 154241, "star": false, "note": "Generative Modeling via Drifting（MIT / 清华），生成建模新视角。", "title": "Generative Modeling via Drifting", "authors": "Mingyang Deng, He Li, Tianhong Li, Yilun Du et al.", "insts": "Massachusetts Institute of Technology · Tsinghua University · Harvard", "vurl": "https://neurips.cc/virtual/2026/oral/154241", "purl": "https://openreview.net/forum?id=FCkkBolf4o"}, {"time": "15:45–16:00", "room": "Hall C3", "track": "Orals 2A", "id": 154991, "star": false, "note": "Representation Fréchet Loss for Visual Generation（USC / CMU / CUHK）。", "title": "Representation Fréchet Loss for Visual Generation", "authors": "Jiawei Yang, Zhengyang Geng, Xuan Ju, Yonglong Tian et al.", "insts": "University of Southern California · CMU · The Chinese University of Hong Kong", "vurl": "https://neurips.cc/virtual/2026/oral/154991", "purl": "https://openreview.net/forum?id=9OK87o8Wkf"}, {"time": "16:00–16:15", "room": "Rooms C111–112", "track": "Orals 2B", "id": 149485, "star": false, "note": "利用时序取证微结构零样本检测 AI 生成视频（Drexel）。", "title": "Video Forensic Self-Descriptions: Leveraging Temporally Distributed Forensic Microstructures for Zero-Shot Detection of AI-Generated Videos", "authors": "Aref Azizpour, Tai Nguyen, Matthew Stamm", "insts": "Drexel University", "vurl": "https://neurips.cc/virtual/2026/oral/149485", "purl": "https://openreview.net/forum?id=pnZvRHgjWk"}, {"time": "16:15–16:30", "room": "Hall C3", "track": "Orals 2A", "id": 153900, "star": false, "note": "Helix4D：复杂 4D 网格生成（Purdue / KAUST / CMU）。", "title": "Helix4D: Complex 4D Mesh Generation", "authors": "Jiraphon Yenphraphai, Jianqi Chen, Jian Wang, Guocheng Qian et al.", "insts": "Purdue University · King Abdullah University of Science and Technology · Carnegie Mellon University", "vurl": "https://neurips.cc/virtual/2026/oral/153900", "purl": "https://openreview.net/forum?id=Hse0SKGx7y"}, {"time": "16:15–16:30", "room": "Rooms C111–112", "track": "Orals 2B", "id": 153120, "star": false, "note": "数字实体的无碰撞生物特征身份容量与百万级分发（Drexel / MSU）。", "title": "Non-Colliding Biometric Identities for Digital Entities: Geometry, Capacity, and Million-Scale Virtual Identity Provisioning", "authors": "Yuyang Ji, Yixuan Shen, Anil Jain, Xiaoming Liu et al.", "insts": "Drexel University · Michigan State University · University of North Carolina at Chapel Hill", "vurl": "https://neurips.cc/virtual/2026/oral/153120", "purl": "https://openreview.net/forum?id=NmbGjaLeN2"}], "exhibitors": [{"name": "Gray Swan", "tier": "Silver Pavilion", "axis": "safe", "star": true, "note": "AI 安全评测与红队头部团队（CMU Zico Kolter 系），聊安全基准与 Agent 红队最契合。"}, {"name": "Daytona", "tier": "Gold", "axis": "agent", "star": true, "note": "「Computers for Agents」——面向自主 Agent 的弹性云沙箱执行环境，适合对标 Agent 沙箱架构。"}, {"name": "PhAI Labs", "tier": "Gold", "axis": "phys", "star": true, "note": "AI4Science 数据与模型基础设施，周六核聚变演讲前非常适合去聊科学计算生态。"}, {"name": "Google / DeepMind", "tier": "Platinum · Booth #316", "axis": "agent", "star": true, "note": "现场有 Agentic AI / Astraverse / 医疗与科学 AI 交互 Demo 与研究员 Q&A。"}, {"name": "NVIDIA", "tier": "Gold · Booth #405", "axis": "phys", "star": true, "note": "Physical AI、加速仿真以及 Nemotron / Cosmos 开源模型展示。"}, {"name": "Fireworks AI", "tier": "Platinum", "axis": "agent", "star": false, "note": "开源模型高性能推理与微调平台（今晚还办场外酒会），适合对标网关推理延迟与成本。"}, {"name": "Baseten / Parasail / SambaNova", "tier": "Platinum / Silver / Gold", "axis": "agent", "star": false, "note": "多家一线推理云与低延迟服务平台，可顺路横向对比 Serving 方案。"}, {"name": "QwenWork", "tier": "Bronze", "axis": "agent", "star": false, "note": "企业级 AI 工作台生态，适合交流企业部署与本地模型落地。"}, {"name": "Keenable.ai", "tier": "Bronze", "axis": "agent", "star": false, "note": "面向 AI Agent 与实验室的 Web 搜索基础设施（今晚 19:00 与 Alchedata 合办酒会）。"}, {"name": "Alice (原 ActiveFence)", "tier": "Bronze", "axis": "safe", "star": false, "note": "AI Trust & Safety 与护栏平台。"}, {"name": "Susquehanna (SIG) / AXQ Capital", "tier": "Platinum / Silver", "axis": "phys", "star": false, "note": "顶级量化 ML 团队，随机过程与应用数学背景顺路交流。"}], "socials": [{"time": "19:00–21:00", "loc": "GWCC Room C205", "tag": "官方 Social · 首选", "star": true, "title": "Breaking Silos in AI Safety: Connecting Communities Across Domains", "note": "Chhavi Yadav 主持；就在 Hall C1 上二楼，零通勤无缝对接 AI Safety 与评测社区。", "url": "https://neurips.cc/virtual/2026/social/180839"}, {"time": "19:00–21:00", "loc": "GWCC Room C206", "tag": "官方 Social · 备选", "star": false, "title": "AI Compensation and Negotiation in Industry Workshop & Fireside Chat", "note": "Nicole Bannon & Sophiya Neupane；工业界薪酬与谈判圆桌。", "url": "https://neurips.cc/virtual/2026/social/180840"}, {"time": "18:00–21:00", "loc": "Atlanta（批准后见地址）", "tag": "场外 Luma", "star": false, "title": "NeurIPS Happy Hour: RSI & Frontier AI", "note": "Composio / Collov Labs / S.space / Viggle / Tact Foundry 合办，聚焦 Agentic Systems 与世界模型。", "url": ""}, {"time": "19:00+", "loc": "Peachtree Center 附近", "tag": "场外 Luma", "star": false, "title": "Alchedata × Keenable — NeurIPS Atlanta Happy Hour", "note": "离 GWCC 很近，评测/RL 数据与 Agent 搜索基础设施圈子。", "url": ""}, {"time": "晚间", "loc": "Legacy Test Kitchen", "tag": "场外 Luma", "star": false, "title": "Fireworks AI NeurIPS Happy Hour", "note": "推理平台与模型部署工程师社交。", "url": ""}, {"time": "晚间", "loc": "Skylounge Atlanta", "tag": "场外 Luma", "star": false, "title": "Mixture of Experts: Researchers, Builders, And Bartenders", "note": "TensorWave & VAST Data 屋顶酒会，偏训练与推理 Infra 创业者/工程师（需 Luma 审批）。", "url": ""}], "axisMeta": {"phys": {"label": "物理 · 核聚变 · 传染病", "accent": "#0ea5e9", "bg": "#e0f2fe", "fg": "#0369a1"}, "tok": {"label": "分词 · 跨语言 · 白盒 · SLM", "accent": "#8b5cf6", "bg": "#ede9fe", "fg": "#5b21b6"}, "safe": {"label": "AI 安全 · 评测 · 红队", "accent": "#ef4444", "bg": "#fee2e2", "fg": "#b91c1c"}, "agent": {"label": "Agent · 编码 · 网关路由", "accent": "#10b981", "bg": "#d1fae5", "fg": "#047857"}, "lean": {"label": "形式化验证 · Lean 4", "accent": "#f59e0b", "bg": "#fef3c7", "fg": "#b45309"}}};
+const STORAGE_KEY = "neurips2026_atl_dec10_checks_v1";
+let checked = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+let activeSec = "all";
+let onlyStar = false;
+let activeAxes = new Set();
+let sortByBooth = true;
+
+function saveChecks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...checked]));
+  document.getElementById("progressText").textContent = `已打卡 ${checked.size} 项`;
+}
+
+function matchFilter(item) {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  if (onlyStar && !item.star) return false;
+  if (activeAxes.size > 0 && item.axis && !activeAxes.has(item.axis)) return false;
+  if (q) {
+    const blob = [item.pos, item.title, item.name, item.authors, item.insts, item.note, item.tier, item.room, item.loc, item.tag].filter(Boolean).join(" ").toLowerCase();
+    if (!blob.includes(q)) return false;
+  }
+  return true;
+}
+
+function badgeClass(b) {
+  if (b === "SPOTLIGHT") return "b-SPOTLIGHT";
+  if (b === "ORAL") return "b-ORAL";
+  if (b.includes("EVAL") || b.includes("POSITION")) return "b-EVAL";
+  return "b-POSTER";
+}
+
+function renderPaper(p) {
+  const key = "p_" + p.id;
+  const done = checked.has(key);
+  const ax = DATA.axisMeta[p.axis];
+  return `
+    <article class="card ${p.star ? "starred" : ""} ${done ? "visited" : ""}">
+      <div class="card-top">
+        <span class="booth">${p.pos}</span>
+        <span class="badge ${badgeClass(p.badge)}">${p.badge}</span>
+        <span class="axis-tag" style="background:${ax.bg};color:${ax.fg}">${ax.label}</span>
+        ${p.star ? '<span class="star-tag">⭐ 必冲</span>' : ''}
+        <button class="check-btn ${done ? "done" : ""}" data-key="${key}">${done ? "✓ 已逛" : "标记已逛"}</button>
+      </div>
+      <h3 class="ptitle">${p.title}</h3>
+      <div class="pmeta">${p.authors}${p.insts ? " · " + p.insts : ""}</div>
+      <p class="pnote">${p.note}</p>
+      <div class="plinks">
+        ${p.vurl ? `<a href="${p.vurl}" target="_blank" rel="noopener">NeurIPS 详情 ↗</a>` : ""}
+        ${p.purl ? `<a href="${p.purl}" target="_blank" rel="noopener">OpenReview ↗</a>` : ""}
+      </div>
+    </article>`;
+}
+
+function renderList(papers, elId, countId) {
+  let arr = papers.filter(matchFilter);
+  if (sortByBooth) {
+    arr.sort((a,b) => a.pos_num - b.pos_num);
+  } else {
+    const order = ["phys","tok","safe","agent","lean"];
+    arr.sort((a,b) => (b.star - a.star) || (order.indexOf(a.axis) - order.indexOf(b.axis)) || (a.pos_num - b.pos_num));
+  }
+  document.getElementById(countId).textContent = `显示 ${arr.length} / ${papers.length} 篇（${sortByBooth ? "按摊位号顺路" : "按⭐与主题"}）`;
+  document.getElementById(elId).innerHTML = arr.length ? arr.map(renderPaper).join("") : '<div class="empty">当前筛选条件下无匹配论文</div>';
+}
+
+function renderAll() {
+  document.querySelectorAll("main > section").forEach(sec => {
+    const name = sec.getAttribute("data-section");
+    sec.classList.toggle("hidden", activeSec !== "all" && activeSec !== name);
+  });
+  renderList(DATA.s3, "s3List", "s3Count");
+  renderList(DATA.s4, "s4List", "s4Count");
+
+  const exArr = DATA.exhibitors.filter(matchFilter);
+  document.getElementById("expoList").innerHTML = exArr.length ? exArr.map((e, i) => {
+    const key = "ex_" + i;
+    const done = checked.has(key);
+    const ax = DATA.axisMeta[e.axis];
+    return `<article class="card ${e.star ? "starred" : ""} ${done ? "visited" : ""}">
+      <div class="card-top">
+        <span class="booth">${e.name}</span>
+        <span class="badge b-POSTER">${e.tier}</span>
+        <span class="axis-tag" style="background:${ax.bg};color:${ax.fg}">${ax.label}</span>
+        ${e.star ? '<span class="star-tag">⭐ 必逛</span>' : ''}
+        <button class="check-btn ${done ? "done" : ""}" data-key="${key}">${done ? "✓ 已聊" : "标记已聊"}</button>
+      </div>
+      <p class="pnote" style="margin-bottom:0">${e.note}</p>
+    </article>`;
+  }).join("") : '<div class="empty">无匹配展位</div>';
+
+  const orArr = DATA.orals.filter(matchFilter);
+  document.getElementById("oralList").innerHTML = orArr.length ? orArr.map(o => {
+    const key = "or_" + o.id;
+    const done = checked.has(key);
+    return `<article class="card ${o.star ? "starred" : ""} ${done ? "visited" : ""}">
+      <div class="card-top">
+        <span class="booth">${o.time}</span>
+        <span class="badge b-ORAL">${o.room} · ${o.track}</span>
+        ${o.star ? '<span class="star-tag">⭐ 推荐听</span>' : ''}
+        <button class="check-btn ${done ? "done" : ""}" data-key="${key}">${done ? "✓ 已听" : "标记"}</button>
+      </div>
+      <h3 class="ptitle">${o.title}</h3>
+      <div class="pmeta">${o.authors} · ${o.insts}</div>
+      <p class="pnote">${o.note}</p>
+      <div class="plinks">
+        ${o.vurl ? `<a href="${o.vurl}" target="_blank" rel="noopener">NeurIPS 详情 ↗</a>` : ""}
+        ${o.purl ? `<a href="${o.purl}" target="_blank" rel="noopener">OpenReview ↗</a>` : ""}
+      </div>
+    </article>`;
+  }).join("") : '<div class="empty">无匹配 Oral</div>';
+
+  const soArr = DATA.socials.filter(matchFilter);
+  document.getElementById("socialList").innerHTML = soArr.length ? soArr.map((s, i) => {
+    const key = "so_" + i;
+    const done = checked.has(key);
+    return `<article class="card ${s.star ? "starred" : ""} ${done ? "visited" : ""}">
+      <div class="card-top">
+        <span class="booth">${s.time}</span>
+        <span class="badge ${s.star ? "b-ORAL" : "b-POSTER"}">${s.tag}</span>
+        <span class="pmeta" style="margin:0">${s.loc}</span>
+        ${s.star ? '<span class="star-tag">⭐ 首选</span>' : ''}
+        <button class="check-btn ${done ? "done" : ""}" data-key="${key}">${done ? "✓ 去过" : "标记"}</button>
+      </div>
+      <h3 class="ptitle">${s.title}</h3>
+      <p class="pnote">${s.note}</p>
+      ${s.url ? `<div class="plinks"><a href="${s.url}" target="_blank" rel="noopener">NeurIPS 官方页 ↗</a></div>` : ""}
+    </article>`;
+  }).join("") : '<div class="empty">无匹配社交活动</div>';
+
+  document.querySelectorAll(".check-btn").forEach(btn => {
+    btn.onclick = () => {
+      const k = btn.getAttribute("data-key");
+      if (checked.has(k)) checked.delete(k); else checked.add(k);
+      saveChecks();
+      renderAll();
+    };
+  });
+  saveChecks();
+}
+
+document.querySelectorAll("#navTabs .tab").forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll("#navTabs .tab").forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    activeSec = t.getAttribute("data-sec");
+    renderAll();
+    window.scrollTo({top: 0, behavior: "smooth"});
+  };
+});
+
+document.querySelectorAll("#filterChips .chip").forEach(c => {
+  c.onclick = () => {
+    if (c.dataset.star) {
+      onlyStar = !onlyStar;
+      c.classList.toggle("on", onlyStar);
+    } else if (c.dataset.axis) {
+      const a = c.dataset.axis;
+      if (activeAxes.has(a)) activeAxes.delete(a); else activeAxes.add(a);
+      c.classList.toggle("on", activeAxes.has(a));
+    }
+    renderAll();
+  };
+});
+
+document.getElementById("q").oninput = renderAll;
+document.getElementById("toggleSortBtn").onclick = (e) => {
+  sortByBooth = !sortByBooth;
+  e.target.textContent = sortByBooth ? "↕ 当前：按摊位号顺路逛" : "↕ 当前：按 ⭐ 与主题分组";
+  renderAll();
+};
+document.getElementById("resetChecksBtn").onclick = () => {
+  checked.clear();
+  saveChecks();
+  renderAll();
+};
+
+function updateClock() {
+  try {
+    const now = new Date();
+    const estStr = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false}).format(now);
+    const [hh, mm] = estStr.split(":").map(Number);
+    const cur = hh * 100 + mm;
+    document.getElementById("liveClock").textContent = `🕒 亚特兰大现时 ${estStr} EST`;
+    document.querySelectorAll(".tl-row").forEach(r => {
+      const st = Number(r.dataset.start), en = Number(r.dataset.end);
+      r.classList.toggle("now", cur >= st && cur < en);
+    });
+  } catch (e) {}
+}
+updateClock();
+setInterval(updateClock, 30000);
+renderAll();
+</script>
+</body>
+</html>
